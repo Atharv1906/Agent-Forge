@@ -1,18 +1,21 @@
-# from agents.basic_agent import run_agent
+import json
 
-# task = input("Enter your task: ")
-
-# result = run_agent(task)
-
-# print("\nAgent Result:\n")
-# print(result)
-
-from agents.planner_agent import generate_plan
+from agents.executor_agent import execute_task
 
 task = input("Enter your task: ")
 
-plan = generate_plan(task)
+result = execute_task(task)
 
-print("\nGenerated Plan:\n")
+print("\nExecution History:\n")
 
-print(plan.model_dump_json(indent=4))
+print(
+    json.dumps(
+        result["history"],
+        indent=4,
+        default=str
+    )
+)
+
+print("\nFinal Response:\n")
+
+print(result["response"])
